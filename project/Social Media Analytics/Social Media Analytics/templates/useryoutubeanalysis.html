@@ -1,0 +1,65 @@
+{% extends "userbase.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">YouTube Channel Analytics</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="form-group">
+                            <label for="channel_id">Enter YouTube Channel ID</label>
+                            <input type="text" class="form-control" id="channel_id" name="channel_id" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Get Analytics</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if channel_stats %}
+    <div class="row mt-5 justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Channel Statistics</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Total Views:</strong> {{ channel_stats.viewCount }}</p>
+                    <p><strong>Subscribers:</strong> {{ channel_stats.subscriberCount }}</p>
+                    <p><strong>Total Videos:</strong> {{ channel_stats.videoCount }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Recent Video Statistics</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        {% for video in video_stats %}
+                        <li class="list-group-item">
+                            <p><strong>Video ID:</strong> {{ video.id }}</p>
+                            <p><strong>Video Name:</strong> {{ video.snippet.title }}</p>
+                            <p><strong>Views:</strong> {{ video.stats.viewCount }}</p>
+                            <p><strong>Likes:</strong> {{ video.stats.likeCount }}</p>
+                            <p><strong>Comments:</strong> {{ video.stats.commentCount }}</p>
+                            <p><strong>Engagement Rate:</strong> {{ video.engagement_rate }}%</p>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

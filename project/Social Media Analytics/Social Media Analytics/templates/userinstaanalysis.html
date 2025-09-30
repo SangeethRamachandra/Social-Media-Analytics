@@ -1,0 +1,47 @@
+{% extends "userbase.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Instagram User Analysis</h2>
+
+    <form method="POST" class="mb-4">
+        <div class="form-group">
+            <input class="form-control" name="username" placeholder="Enter Instagram username" required>
+        </div>
+        <button class="btn btn-primary mt-2" type="submit">Analyze</button>
+    </form>
+
+    {% if error_message %}
+        <div class="alert alert-danger mt-3">{{ error_message }}</div>
+    {% endif %}
+
+    {% if stats %}
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">@{{ stats.username }}</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Full Name:</strong> {{ stats.full_name }}</p>
+                <p><strong>Followers:</strong> {{ stats.followers_count }}</p>
+                <p><strong>Following:</strong> {{ stats.following_count }}</p>
+                <p><strong>Bio:</strong> {{ stats.bio }}</p>
+                <p><strong>Average Engagement Rate:</strong> {{ stats.average_engagement_rate }}%</p>
+            </div>
+        </div>
+
+        <h5 class="text-primary">Recent Posts</h5>
+        {% for post in stats.posts %}
+            <div class="card mb-3 border-primary">
+                <div class="card-body">
+                    <p><strong>Date:</strong> {{ post.date }}</p>
+                    <p><strong>Likes:</strong> {{ post.likes_count }}</p>
+                    <p><strong>Comments:</strong> {{ post.comments_count }}</p>
+                    <p><strong>Caption:</strong> {{ post.caption }}</p>
+                    <p><strong>Hashtags:</strong> {{ post.hashtags | join(', ') }}</p>
+                    <p><strong>Engagement Rate:</strong> {{ post.engagement_rate }}%</p>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "userbase.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="text-center mb-0">FAQ List</h2>
+        </div>
+        <div class="card-body">
+            {% for faq in faqs %}
+            <div class="card mb-3 border-primary">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{{ faq[1] }}</h5>
+                    <p class="card-text">{{ faq[2] }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

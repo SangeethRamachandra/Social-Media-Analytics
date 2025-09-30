@@ -1,0 +1,39 @@
+{% extends "userbase.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="jumbotron bg-light shadow">
+                <h1 class="display-4 text-primary">Welcome!</h1>
+                <p class="lead">Analyze your social media presence and unlock insights with our easy-to-use dashboard.</p>
+                <hr class="my-4">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-primary h-100">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Instagram Analytics</h5>
+                                <p class="card-text">Predict and visualize your Instagram channel's growth and engagement.</p>
+                                <a href="/userinstaanalysis" class="btn btn-outline-primary btn-block">Analyze Insta</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-primary h-100">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">YouTube Analytics</h5>
+                                <p class="card-text">Dive into your YouTube channel's performance and future trends.</p>
+                                <a href="/useryoutubeanalysis" class="btn btn-outline-primary btn-block">Analyze YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="/userfaqlist" class="btn btn-success mr-2">FAQ</a>
+                    <a href="/userlogout" class="btn btn-danger">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
